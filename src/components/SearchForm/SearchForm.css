@@ -1,0 +1,50 @@
+.search-form {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  overflow: hidden;
+  border-radius: 28px;
+  background-color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.search-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 20px;
+  border: 0;
+  color: #1a1b22;
+  font: inherit;
+}
+
+.search-form__input:focus {
+  outline: 2px solid #347eff;
+  outline-offset: -2px;
+}
+
+.search-form__button {
+  min-width: 120px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 28px;
+  background-color: #347eff;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.search-form__button:hover {
+  background-color: #2f71e5;
+}
+
+.search-form__button:focus-visible {
+  outline: 2px solid #1a1b22;
+  outline-offset: -4px;
+}
+
+@media (max-width: 420px) {
+  .search-form__button {
+    min-width: 96px;
+    padding: 0 16px;
+  }
+}

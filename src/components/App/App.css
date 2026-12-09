@@ -4,10 +4,20 @@
 
 .page__hero {
   min-height: 262px;
-  background: url("../../assets/backgroundPhone.png") center / cover no-repeat;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../../assets/backgroundPhone.png") center / cover no-repeat;
 }
 
 .page__content {
   max-width: 1360px;
   margin: 0 auto;
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .page__content {
+    padding: 0 16px;
+  }
 }

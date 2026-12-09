@@ -1,5 +1,6 @@
 import "./App.css";
 import Header from "../Header/Header";
+import Main from "../Main/Main";
 
 function App() {
   return (
@@ -7,6 +8,7 @@ function App() {
       <section className="page__hero">
         <div className="page__content">
           <Header />
+          <Main />
         </div>
       </section>
     </div>
