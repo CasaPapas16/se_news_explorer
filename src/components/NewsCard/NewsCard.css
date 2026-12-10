@@ -1,0 +1,104 @@
+.news-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(8, 29, 45, 0.08);
+}
+
+.news-card__image {
+  min-height: 160px;
+  background-color: #d7e1e4;
+}
+
+.news-card__image--forest {
+  background:
+    radial-gradient(ellipse at 50% 100%, #d2a66f 0 8%, transparent 8.5%),
+    linear-gradient(90deg, transparent 19%, #304e35 20% 23%, transparent 24% 39%, #526a3e 40% 43%, transparent 44% 66%, #34553a 67% 71%, transparent 72%),
+    linear-gradient(180deg, #a9c5af 0%, #526f4a 48%, #344a34 100%);
+}
+
+.news-card__image--lake {
+  background:
+    linear-gradient(155deg, transparent 0 37%, rgba(35, 57, 69, 0.9) 38% 53%, transparent 54%),
+    linear-gradient(205deg, transparent 0 37%, rgba(55, 75, 82, 0.85) 38% 53%, transparent 54%),
+    linear-gradient(180deg, #a9bdc9 0 48%, #7299a2 49% 58%, #315c69 59% 100%);
+}
+
+.news-card__image--wildlife {
+  background:
+    radial-gradient(ellipse at 72% 45%, #6d5541 0 8%, transparent 8.5%),
+    linear-gradient(180deg, #c0cbd0 0%, #899799 58%, #6e745d 59%, #555b46 100%);
+}
+
+.news-card__image--coast {
+  background:
+    linear-gradient(165deg, transparent 0 45%, #f0dfc2 46% 57%, transparent 58%),
+    linear-gradient(180deg, #96b8c2 0 54%, #4b8890 55% 100%);
+}
+
+.news-card__image--mountain {
+  background:
+    linear-gradient(145deg, transparent 0 35%, #687b82 36% 54%, transparent 55%),
+    linear-gradient(215deg, transparent 0 40%, #89999b 41% 56%, transparent 57%),
+    linear-gradient(180deg, #b9ccd4 0 56%, #496a70 57% 100%);
+}
+
+.news-card__image--meadow {
+  background:
+    radial-gradient(ellipse at 25% 80%, #d2ae66 0 4%, transparent 4.5%),
+    radial-gradient(ellipse at 68% 71%, #a5a556 0 5%, transparent 5.5%),
+    linear-gradient(180deg, #c3d0c8 0%, #99ad8d 56%, #718150 57%, #526741 100%);
+}
+
+.news-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+}
+
+.news-card__date {
+  margin-bottom: 12px;
+  color: #b6bcbf;
+  font-size: 13px;
+}
+
+.news-card__title {
+  margin: 0 0 16px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.news-card__description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.news-card__source {
+  margin: auto 0 0;
+  color: #b6bcbf;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .news-card__image {
+    min-height: 190px;
+  }
+
+  .news-card__content {
+    padding: 18px 16px 16px;
+  }
+}
