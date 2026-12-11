@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import "./AuthModal.css";
 
-function AuthModal({ onClose }) {
+function AuthModal({ onClose, onAuthenticate }) {
   const [formType, setFormType] = useState("sign-in");
+  const [errorMessage, setErrorMessage] = useState("");
   const dialogRef = useRef(null);
   const isSignUp = formType === "sign-up";
 
@@ -19,8 +20,20 @@ function AuthModal({ onClose }) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    setErrorMessage("");
+
+    try {
+      await onAuthenticate({
+        email: String(formData.get("email") ?? "").trim(),
+        username: String(formData.get("username") ?? "").trim(),
+      });
+    } catch (error) {
+      console.error("Mock authentication failed:", error);
+      setErrorMessage("Sorry, something went wrong. Please try again.");
+    }
   }
 
   function handleOverlayClick(event) {
@@ -89,6 +102,11 @@ function AuthModal({ onClose }) {
           <button className="auth-modal__submit" type="submit">
             {isSignUp ? "Sign up" : "Sign in"}
           </button>
+          {errorMessage && (
+            <p className="auth-modal__error" role="alert">
+              {errorMessage}
+            </p>
+          )}
         </form>
         <p className="auth-modal__switch">
           or{" "}

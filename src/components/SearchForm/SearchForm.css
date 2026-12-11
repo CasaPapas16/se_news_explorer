@@ -42,6 +42,13 @@
   outline-offset: -4px;
 }
 
+.search-form__error {
+  margin: 8px 0 0 20px;
+  color: #ff6b6b;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
 @media (max-width: 420px) {
   .search-form__button {
     min-width: 96px;
