@@ -7,7 +7,7 @@
   box-sizing: border-box;
   background-color: #fff;
   color: #b6bcbf;
-  font-family: Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
 }
 
 .footer__copyright {
@@ -24,7 +24,7 @@
 .footer__home,
 .footer__link {
   color: #1a1b22;
-  font-family: Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
   font-size: 16px;
   text-decoration: none;
 }

@@ -2,7 +2,7 @@
   padding: 48px 0 64px;
   background-color: #f5f6f7;
   color: #1a1b22;
-  font-family: Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
 }
 
 .search-results__container {
@@ -13,7 +13,7 @@
 
 .search-results__title {
   margin: 0 0 32px;
-  font-family: Georgia, serif;
+  font-family: "Roboto Slab", Georgia, serif;
   font-size: 32px;
   font-weight: 400;
   line-height: 1.2;

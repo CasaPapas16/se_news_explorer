@@ -1,0 +1,13 @@
+@font-face {
+    font-family: "Roboto";
+    font-style: normal;
+    font-weight: 400;
+    src: url(./roboto-400-regular.woff) format("woff");
+}
+
+@font-face {
+    font-family: "Roboto Slab";
+    font-style: normal;
+    font-weight: 400;
+    src: url(./roboto-slab-400-regular.woff) format("woff");
+}

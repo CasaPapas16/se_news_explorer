@@ -15,12 +15,13 @@ function About() {
             About the author
           </h2>
           <p className="about__text">
-            This block describes the project author. Here you should indicate
-            your name, what you do, and which development technologies you know.
+            Hello my name is Adrian. I am a full stack engieneer that knows JavaScript, node,
+            and MongoDB. I have been studying for a year and developing my skills to create tools to help others.
           </p>
           <p className="about__text">
-            You can also talk about your experience with TripleTen, what you
-            learned there, and how you can help potential customers.
+            I have taken the software engieneer course are TripleTen which has helped me gain the knowledge to build this app.
+            I have started with not knowing any programming to building websites with Javascript and learning backend with node through TripleTen.
+            In doing so, I hope to pass down the knowledge I have learn to create more apps and tools that can be useful for others.
           </p>
         </div>
       </div>

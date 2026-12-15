@@ -25,12 +25,12 @@
 .about__content {
   max-width: 600px;
   color: #1a1b22;
-  font-family: Arial, sans-serif;
+  font-family: "Roboto", Arial, sans-serif;
 }
 
 .about__title {
   margin: 0 0 24px;
-  font-family: Georgia, serif;
+  font-family: "Roboto Slab", Georgia, serif;
   font-size: 40px;
   font-weight: 400;
   line-height: 1.15;
