@@ -20,14 +20,17 @@ export async function getSavedArticles() {
   return readSavedArticles();
 }
 
-export async function saveArticle(article) {
+export async function saveArticle(article, keyword) {
   if (!article.url) {
     throw new Error("Cannot save an article without a URL.");
   }
 
   const savedArticles = await readSavedArticles();
   if (!savedArticles.some((savedArticle) => savedArticle.url === article.url)) {
-    savedArticles.push(article);
+    savedArticles.push({
+      ...article,
+      keyword: keyword?.trim() || article.keyword || "",
+    });
   }
 
   localStorage.setItem(

@@ -37,6 +37,22 @@
   gap: 8px;
 }
 
+.news-card__keyword {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  max-width: calc(100% - 96px);
+  overflow: hidden;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: #1a1b22;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .news-card__bookmark {
   display: grid;
   width: 56px;
@@ -78,6 +94,12 @@
   .news-card__bookmark-tooltip,
 .news-card__bookmark-wrap:not(.news-card__bookmark-wrap--logged-in):focus-within
   .news-card__bookmark-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.news-card__bookmark-wrap--logged-in:hover .news-card__bookmark-tooltip,
+.news-card__bookmark-wrap--logged-in:focus-within .news-card__bookmark-tooltip {
   visibility: visible;
   opacity: 1;
 }

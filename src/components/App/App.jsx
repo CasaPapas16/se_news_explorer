@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import "./App.css";
 import Header from "../Header/Header";
 import Main from "../Main/Main";
+import NewsCard from "../NewsCard/NewsCard";
 import SearchResults from "../SearchResults/SearchResults";
 import AuthModal from "../AuthModal/AuthModal";
+import About from "../About/About";
+import Footer from "../Footer/Footer";
 import { checkAuthToken, signInMock, signOutMock } from "../../utils/auth";
 import {
   deleteSavedArticle,
@@ -25,6 +29,9 @@ function App() {
   const [searchStatus, setSearchStatus] = useState("idle");
   const [searchId, setSearchId] = useState(0);
   const requestControllerRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const currentView = location.pathname === "/saved-news" ? "saved" : "search";
 
   useEffect(() => {
     let isMounted = true;
@@ -94,6 +101,7 @@ function App() {
   function handleSignOut() {
     signOutMock();
     setCurrentUser(null);
+    navigate("/");
   }
 
   async function handleBookmarkClick(article) {
@@ -109,7 +117,7 @@ function App() {
       );
       const updatedSavedArticles = isSaved
         ? await deleteSavedArticle(article.url)
-        : await saveArticle(article);
+        : await saveArticle(article, searchTerm);
       setSavedArticles(updatedSavedArticles);
     } catch (error) {
       console.error("Could not update saved articles:", error);
@@ -117,31 +125,124 @@ function App() {
     }
   }
 
+  const keywordCounts = savedArticles.reduce((counts, article) => {
+    const keyword = article.keyword?.trim();
+    if (keyword) {
+      counts[keyword] = (counts[keyword] || 0) + 1;
+    }
+    return counts;
+  }, {});
+
+  const keywords = Object.entries(keywordCounts)
+    .sort(([, aCount], [, bCount]) => bCount - aCount)
+    .map(([keyword]) => keyword);
+
+  function formatKeywords() {
+    if (keywords.length === 0) return "none";
+    if (keywords.length === 1) return keywords[0];
+    if (keywords.length === 2) return `${keywords[0]} and ${keywords[1]}`;
+    if (keywords.length === 3) {
+      return `${keywords[0]}, ${keywords[1]}, and ${keywords[2]}`;
+    }
+    return `${keywords[0]}, ${keywords[1]}, and ${keywords.length - 2} other`;
+  }
+
+  const savedArticleCountLabel =
+    savedArticles.length === 1 ? "article" : "articles";
+
   return (
     <div className="page">
-      <section className="page__hero">
+      <section
+        className={`page__hero ${
+          currentView === "saved" ? "page__hero--saved" : ""
+        }`}
+      >
         <div className="page__content">
           <Header
             currentUser={currentUser}
+            savedArticlesCount={savedArticles.length}
+            currentView={currentView}
             onSignInClick={() => setIsAuthModalOpen(true)}
             onSignOut={handleSignOut}
           />
-          <Main onSearch={handleSearch} />
+          {currentView === "search" ? (
+            <Main onSearch={handleSearch} />
+          ) : (
+            <div className="saved-summary">
+              <p className="saved-summary__label">Saved articles</p>
+              <h1 className="saved-summary__title">
+                {currentUser?.name}, you have {savedArticles.length} saved{" "}
+                {savedArticleCountLabel}
+              </h1>
+              <p className="saved-summary__keywords">
+                By keywords: <strong>{formatKeywords()}</strong>
+              </p>
+            </div>
+          )}
         </div>
       </section>
-      {searchStatus !== "idle" && (
-        <SearchResults
-          key={searchId}
-          searchTerm={searchTerm}
-          articles={articles}
-          status={searchStatus}
-          errorMessage={requestErrorMessage}
-          currentUser={currentUser}
-          savedArticles={savedArticles}
-          bookmarkError={bookmarkError}
-          onBookmarkClick={handleBookmarkClick}
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              {searchStatus !== "idle" && (
+                <SearchResults
+                  key={searchId}
+                  searchTerm={searchTerm}
+                  articles={articles}
+                  status={searchStatus}
+                  errorMessage={requestErrorMessage}
+                  currentUser={currentUser}
+                  savedArticles={savedArticles}
+                  bookmarkError={bookmarkError}
+                  onBookmarkClick={handleBookmarkClick}
+                />
+              )}
+              <div className="page__about">
+                <About />
+              </div>
+            </>
+          }
         />
-      )}
+        <Route
+          path="/saved-news"
+          element={
+            currentUser ? (
+              <main className="saved-results">
+                {bookmarkError && (
+                  <p className="saved-results__error" role="alert">
+                    {bookmarkError}
+                  </p>
+                )}
+                {savedArticles.length > 0 ? (
+                  <div className="saved-results__grid">
+                    {savedArticles.map((article) => (
+                      <NewsCard
+                        key={article.url}
+                        article={article}
+                        isLoggedIn={true}
+                        isSaved={true}
+                        showKeyword={true}
+                        isSavedView={true}
+                        onBookmarkClick={handleBookmarkClick}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <p className="saved-results__empty">
+                    You have no saved articles.
+                  </p>
+                )}
+              </main>
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <Footer />
       {isAuthModalOpen && (
         <AuthModal
           onClose={() => setIsAuthModalOpen(false)}

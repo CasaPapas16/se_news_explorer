@@ -2,9 +2,17 @@ import { useState } from "react";
 import bookmarkImage from "../../assets/bookmark.png";
 import bookmarkHoverImage from "../../assets/bookmarkHover.png";
 import bookmarkCheckedImage from "../../assets/bookmarkChecked.png";
+import trashImage from "../../assets/trash.png";
 import "./NewsCard.css";
 
-function NewsCard({ article, isLoggedIn, isSaved, onBookmarkClick }) {
+function NewsCard({
+  article,
+  isLoggedIn,
+  isSaved,
+  onBookmarkClick,
+  showKeyword = false,
+  isSavedView = false,
+}) {
   const [isBookmarkHovered, setIsBookmarkHovered] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const articleTitle = article.title || "Untitled article";
@@ -20,11 +28,13 @@ function NewsCard({ article, isLoggedIn, isSaved, onBookmarkClick }) {
         day: "numeric",
         timeZone: "UTC",
       }).format(publishedDate);
-  const bookmarkImageSource = isSaved
-    ? bookmarkCheckedImage
-    : isBookmarkHovered
-      ? bookmarkHoverImage
-      : bookmarkImage;
+  const bookmarkImageSource = isSavedView
+    ? trashImage
+    : isSaved
+      ? bookmarkCheckedImage
+      : isBookmarkHovered
+        ? bookmarkHoverImage
+        : bookmarkImage;
 
   return (
     <article className="news-card">
@@ -43,6 +53,9 @@ function NewsCard({ article, isLoggedIn, isSaved, onBookmarkClick }) {
             />
           )}
         </div>
+        {showKeyword && article.keyword && (
+          <span className="news-card__keyword">{article.keyword}</span>
+        )}
         <div
           className={`news-card__bookmark-wrap ${
             isLoggedIn ? "news-card__bookmark-wrap--logged-in" : ""
@@ -71,6 +84,11 @@ function NewsCard({ article, isLoggedIn, isSaved, onBookmarkClick }) {
           {!isLoggedIn && (
             <span className="news-card__bookmark-tooltip" role="tooltip">
               Sign in to save articles.
+            </span>
+          )}
+          {isSavedView && (
+            <span className="news-card__bookmark-tooltip" role="tooltip">
+              Remove from saved
             </span>
           )}
         </div>
