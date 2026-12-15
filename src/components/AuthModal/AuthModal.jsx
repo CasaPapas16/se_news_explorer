@@ -31,7 +31,7 @@ function AuthModal({ onClose, onAuthenticate }) {
         username: String(formData.get("username") ?? "").trim(),
       });
     } catch (error) {
-      console.error("Mock authentication failed:", error);
+      console.error("Authentication failed:", error);
       setErrorMessage("Sorry, something went wrong. Please try again.");
     }
   }

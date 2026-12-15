@@ -1,25 +1,17 @@
 # NewsExplorer
 
-NewsExplorer searches recent articles with the News API and lets a mock signed-in user save articles in the browser.
+NewsExplorer searches recent articles with the News API and lets a user create an account and save articles to their profiles.
 
-## Run locally
+## Overview
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local` and set `VITE_NEWS_API_KEY` to your News API key.
-3. Start the development server with `npm run dev`.
+This applications is a search engine that takes keywords that a user types into the search bar and generates aritcles that the user can click and read. The user can also create an account which then lets the user save the article and have them saved in their profile. The use also has the ability to unsave the article as well.
 
-The key is used by the browser during local development, so it is visible to anyone using the app. Do not use a privileged or production secret as a Vite client-side environment variable. Production builds call the configured News API proxy instead.
+### search bar
 
-## Mock account and saved articles
+This feature takes a keyword that the user inputs and generates cards that are the articles. From there the user can just click and read.
 
-The sign-in and sign-up forms simulate a backend: any valid email and password are accepted. A mock token, user details, and saved articles are stored in `localStorage`; passwords are not stored. This is for frontend development only and is not secure authentication or cross-device persistence.
+### Profile
 
-## Build
+This function is simple at this point and time, a user creates a profile and is able to save and store articles. They are able to go to their saved articles tab and see what article they have saved. On the top left of the article that is saved is the keyword that the user had used to search for that article.
 
-Run `npm run lint` and `npm run build` to validate and build the app. The production files are written to `dist`.
-
-## Deployment
-
-Deploy the Vite app to a static hosting provider such as Netlify using `npm run build` as the build command and `dist` as the publish directory. Production requests use `https://news-api-proxy.up.railway.app/news/v2/everything`. After deployment, add the deployed site URL here.
-
-For GitHub Pages, configure the Vite `base` path to match the repository URL before deploying. Open a pull request from `stage-1-frontend-and-api` to `main` and submit that pull request's URL when the branch is ready.
+[Adrian Sandoval project pitch] https://www.loom.com/share/29da92f3c4854631ac2cadf63ec0553d

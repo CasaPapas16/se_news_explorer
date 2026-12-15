@@ -1,5 +1,5 @@
-const tokenStorageKey = "news-explorer-mock-token";
-const userStorageKey = "news-explorer-mock-user";
+const tokenStorageKey = "news-explorer-token";
+const userStorageKey = "news-explorer-user";
 
 export async function checkAuthToken() {
   await Promise.resolve();
@@ -13,19 +13,19 @@ export async function checkAuthToken() {
   return JSON.parse(storedUser);
 }
 
-export async function signInMock({ email, username }) {
+export async function signIn({ email, username }) {
   await Promise.resolve();
 
   const user = {
     email,
     name: username?.trim() || email.split("@")[0],
   };
-  localStorage.setItem(tokenStorageKey, `mock-token-${Date.now()}`);
+  localStorage.setItem(tokenStorageKey, `news-explorer-token-${Date.now()}`);
   localStorage.setItem(userStorageKey, JSON.stringify(user));
   return user;
 }
 
-export function signOutMock() {
+export function signOut() {
   localStorage.removeItem(tokenStorageKey);
   localStorage.removeItem(userStorageKey);
 }
