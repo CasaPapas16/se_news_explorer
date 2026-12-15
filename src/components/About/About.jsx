@@ -20,7 +20,7 @@ function About() {
           </p>
           <p className="about__text">
             I have taken the software engieneer course are TripleTen which has helped me gain the knowledge to build this app.
-            I have started with not knowing any programming to building websites with Javascript and learning backend with node through TripleTen.
+            I have started with not knowing any programming to building websites with JavaScript and learning backend with node through TripleTen.
             In doing so, I hope to pass down the knowledge I have learn to create more apps and tools that can be useful for others.
           </p>
         </div>
