@@ -8,7 +8,12 @@ import SearchResults from "../SearchResults/SearchResults";
 import AuthModal from "../AuthModal/AuthModal";
 import About from "../About/About";
 import Footer from "../Footer/Footer";
-import { checkAuthToken, signIn, signOut } from "../../utils/auth";
+import {
+  checkAuthToken,
+  signIn,
+  signOut,
+  signUp,
+} from "../../utils/auth";
 import {
   deleteSavedArticle,
   getSavedArticles,
@@ -93,9 +98,15 @@ function App() {
   }
 
   async function handleAuthenticate(credentials) {
+    if (credentials.mode === "sign-up") {
+      await signUp(credentials);
+      return { registered: true };
+    }
+
     const user = await signIn(credentials);
     setCurrentUser(user);
     setIsAuthModalOpen(false);
+    return { registered: false };
   }
 
   function handleSignOut() {

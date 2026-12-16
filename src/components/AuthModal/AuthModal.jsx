@@ -4,6 +4,9 @@ import "./AuthModal.css";
 function AuthModal({ onClose, onAuthenticate }) {
   const [formType, setFormType] = useState("sign-in");
   const [errorMessage, setErrorMessage] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [isRegistrationComplete, setIsRegistrationComplete] = useState(false);
   const dialogRef = useRef(null);
   const isSignUp = formType === "sign-up";
 
@@ -24,16 +27,52 @@ function AuthModal({ onClose, onAuthenticate }) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     setErrorMessage("");
+    setEmailError("");
+    setPasswordError("");
+
+    const email = String(formData.get("email") ?? "").trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      setEmailError("Invalid email address");
+      return;
+    }
 
     try {
-      await onAuthenticate({
-        email: String(formData.get("email") ?? "").trim(),
+      const result = await onAuthenticate({
+        email,
         username: String(formData.get("username") ?? "").trim(),
+        password: String(formData.get("password") ?? ""),
+        mode: isSignUp ? "sign-up" : "sign-in",
       });
+      if (result?.registered) {
+        setIsRegistrationComplete(true);
+      }
     } catch (error) {
       console.error("Authentication failed:", error);
-      setErrorMessage("Sorry, something went wrong. Please try again.");
+      if (error.message === "EMAIL_IN_USE") {
+        setEmailError("This email is not available");
+      } else if (error.message === "INVALID_EMAIL") {
+        setEmailError("Invalid email address");
+      } else if (error.message === "INVALID_PASSWORD") {
+        setPasswordError("Invalid password");
+      } else if (error.message === "INVALID_CREDENTIALS") {
+        setPasswordError("Invalid password");
+      } else {
+        setErrorMessage("Sorry, something went wrong. Please try again.");
+      }
     }
+  }
+
+  function handleSwitchForm() {
+    setErrorMessage("");
+    setEmailError("");
+    setPasswordError("");
+    setFormType(isSignUp ? "sign-in" : "sign-up");
+  }
+
+  function handleSuccessSignIn() {
+    setIsRegistrationComplete(false);
+    setFormType("sign-in");
   }
 
   function handleOverlayClick(event) {
@@ -61,9 +100,22 @@ function AuthModal({ onClose, onAuthenticate }) {
           <span />
         </button>
         <h2 className="auth-modal__title" id="auth-modal-title">
-          {isSignUp ? "Sign up" : "Sign in"}
+          {isRegistrationComplete
+            ? "Registration successfully completed!"
+            : isSignUp
+              ? "Sign up"
+              : "Sign in"}
         </h2>
-        <form className="auth-modal__form" onSubmit={handleSubmit}>
+        {isRegistrationComplete ? (
+          <button
+            className="auth-modal__success-button"
+            type="button"
+            onClick={handleSuccessSignIn}
+          >
+            Sign in
+          </button>
+        ) : (
+          <form className="auth-modal__form" onSubmit={handleSubmit} noValidate>
           {isSignUp && (
             <label className="auth-modal__field">
               <span className="auth-modal__label">Username</span>
@@ -85,8 +137,14 @@ function AuthModal({ onClose, onAuthenticate }) {
               name="email"
               placeholder="Enter email"
               autoComplete="email"
+              aria-invalid={Boolean(emailError)}
               required
             />
+            {emailError && (
+              <p className="auth-modal__field-error" role="alert">
+                {emailError}
+              </p>
+            )}
           </label>
           <label className="auth-modal__field">
             <span className="auth-modal__label">Password</span>
@@ -96,8 +154,14 @@ function AuthModal({ onClose, onAuthenticate }) {
               name="password"
               placeholder="Enter password"
               autoComplete={isSignUp ? "new-password" : "current-password"}
+              aria-invalid={Boolean(passwordError)}
               required
             />
+            {passwordError && (
+              <p className="auth-modal__field-error" role="alert">
+                {passwordError}
+              </p>
+            )}
           </label>
           <button className="auth-modal__submit" type="submit">
             {isSignUp ? "Sign up" : "Sign in"}
@@ -108,16 +172,19 @@ function AuthModal({ onClose, onAuthenticate }) {
             </p>
           )}
         </form>
-        <p className="auth-modal__switch">
-          or{" "}
-          <button
-            className="auth-modal__switch-button"
-            type="button"
-            onClick={() => setFormType(isSignUp ? "sign-in" : "sign-up")}
-          >
-            {isSignUp ? "Sign in" : "Sign up"}
-          </button>
-        </p>
+        )}
+        {!isRegistrationComplete && (
+          <p className="auth-modal__switch">
+            or{" "}
+            <button
+              className="auth-modal__switch-button"
+              type="button"
+              onClick={handleSwitchForm}
+            >
+              {isSignUp ? "Sign in" : "Sign up"}
+            </button>
+          </p>
+        )}
       </section>
     </div>
   );
