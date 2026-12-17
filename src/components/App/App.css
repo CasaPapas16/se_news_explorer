@@ -1,0 +1,108 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background-color: #f5f6f7;
+}
+
+.page__about {
+  margin-top: auto;
+}
+
+.page__hero {
+  min-height: 262px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("../../assets/backgroundPhone.png") center / cover no-repeat;
+}
+
+.page__hero--saved {
+  min-height: 0;
+  background: #fff;
+  color: #1a1b22;
+}
+
+.page__content {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+.saved-summary {
+  max-width: 1360px;
+  padding: 40px 104px 56px;
+  box-sizing: border-box;
+  color: #1a1b22;
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+.saved-summary__label {
+  margin: 0 0 28px;
+  color: #b6bcbf;
+  font-size: 18px;
+}
+
+.saved-summary__title {
+  max-width: 530px;
+  margin: 0 0 30px;
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.saved-summary__keywords {
+  margin: 0;
+  font-size: 18px;
+}
+
+.saved-results {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 62px 48px;
+  box-sizing: border-box;
+}
+
+.saved-results__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.saved-results__empty,
+.saved-results__error {
+  margin: 0;
+  color: #1a1b22;
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+  .page__content {
+    padding: 0 16px;
+  }
+
+  .saved-summary {
+    padding: 24px 16px 32px;
+  }
+
+  .saved-summary__label {
+    margin-bottom: 16px;
+  }
+
+  .saved-summary__title {
+    font-size: 30px;
+  }
+
+  .saved-summary__keywords {
+    font-size: 16px;
+  }
+
+  .saved-results {
+    padding: 32px 16px;
+  }
+
+  .saved-results__grid {
+    grid-template-columns: 1fr;
+  }
+}
